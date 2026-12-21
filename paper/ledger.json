@@ -1,5 +1,18 @@
 {
- "trades": [],
+ "trades": [
+  {
+   "opened": "2026-12-21",
+   "expiry": "2027-01-15",
+   "spy_at_open": 731.57,
+   "short_k": 710.0,
+   "long_k": 700.0,
+   "qty": 2,
+   "credit": 1.13,
+   "stop_debit": 2.26,
+   "status": "open",
+   "natural_credit": 1.13
+  }
+ ],
  "marks": [],
  "skips": [
   {

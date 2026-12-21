@@ -6,6 +6,7 @@ Paper only, no real orders. Rules: trade only when SPY is above its 20-day avera
 
 | Opened | Expiry | Strikes | Credit (x2) | Stop at | Status | P&L |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | 2027-01-15 | 710/700 | $226 | 2.26 | open | open |
 
 ## Months skipped (SPY below its 20-day average)
 
