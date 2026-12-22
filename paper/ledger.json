@@ -13,7 +13,15 @@
    "natural_credit": 1.13
   }
  ],
- "marks": [],
+ "marks": [
+  {
+   "date": "2026-12-22",
+   "spy": 728.69,
+   "debit": 1.39,
+   "open_pnl": -52,
+   "natural_debit": 1.41
+  }
+ ],
  "skips": [
   {
    "date": "2026-10-26",
