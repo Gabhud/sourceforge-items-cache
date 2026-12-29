@@ -41,6 +41,13 @@
    "debit": 0.59,
    "open_pnl": 108,
    "natural_debit": 0.58
+  },
+  {
+   "date": "2026-12-29",
+   "spy": 736.25,
+   "debit": 0.68,
+   "open_pnl": 90,
+   "natural_debit": 0.65
   }
  ],
  "skips": [
