@@ -1,0 +1,350 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .pt-wrap { display: grid; gap: var(--cds-gap-lg); }
+  .pt-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .pt-lede { margin: 0; color: var(--color-fg-muted); max-width: 70ch; }
+  .pt-lede b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+  .pt-note { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pt-tiles { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .pt-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .pt-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .pt-card .pt-sub { margin: 0 0 var(--cds-gap-md); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pt-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+  .pt-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0 0; min-height: 1.3em; }
+  .pt-pos { color: var(--color-ok); }
+  .pt-neg { color: var(--color-bad); }
+  .pt-chart { position: relative; min-height: 260px; }
+  .pt-chart svg { display: block; width: 100%; overflow: visible; }
+  .pt-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .pt-chart .domain, .pt-chart .tick line { stroke: var(--cds-chart-axis); }
+  .pt-chart .pt-grid line { stroke: var(--cds-chart-grid); }
+  .pt-chart .pt-zero { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
+  .pt-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .pt-tip .pt-tip-date { color: var(--cds-text-secondary); margin-bottom: 2px; }
+  .pt-tip .pt-sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  .pt-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); margin: 0 0 var(--cds-gap-sm); padding: 0; list-style: none; }
+  .pt-legend button { background: none; border: 0; padding: 2px 0; color: var(--color-fg); font: inherit; font-size: var(--cds-font-size-caption); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .pt-legend button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; border-radius: 2px; }
+  .pt-legend button[aria-pressed="true"] { text-decoration: underline; }
+  .pt-legend .pt-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .pt-two { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .pt-tablewrap { overflow-x: auto; }
+  .pt-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+  .pt-table th, .pt-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .pt-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
+  .pt-table td.pt-num, .pt-table th.pt-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pt-table tr.pt-total td { font-weight: var(--cds-font-weight-medium); }
+  .pt-events { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--cds-gap-sm); }
+  .pt-events li { display: grid; grid-template-columns: 6.5em 1fr; gap: var(--cds-gap-sm); }
+  .pt-events .pt-when { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+  .pt-fail { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="pt-wrap">
+  <header id="top">
+    <h1 class="pt-title">Paper trading tracker</h1>
+    <p class="pt-lede">All paper strategies together are at <b data-draw="lede-total" data-source="scoreboard" data-field="total_pnl" data-where="strategy=All">—</b> so far, and <b data-draw="lede-leader" data-source="scoreboard" data-field="strategy">—</b> is in the lead. No real money or orders: every trade here is simulated after each market close.</p>
+  </header>
+
+  <div class="pt-tiles" id="tiles">
+    <div class="pt-card" id="tile-total" data-embeddable>
+      <p class="pt-label">Total paper P&amp;L, all strategies</p>
+      <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="total_pnl" data-source="scoreboard" data-field="total_pnl" data-where="strategy=All">—</p>
+    </div>
+    <div class="pt-card" id="tile-open" data-embeddable>
+      <p class="pt-label">Open positions, marked to today</p>
+      <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="open_pnl" data-source="scoreboard" data-field="open_pnl" data-where="strategy=All">—</p>
+    </div>
+    <div class="pt-card" id="tile-closed" data-embeddable>
+      <p class="pt-label">Closed trades, booked</p>
+      <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="closed_pnl" data-source="scoreboard" data-field="closed_pnl" data-where="strategy=All">—</p>
+    </div>
+    <div class="pt-card" id="tile-count" data-embeddable>
+      <p class="pt-label">Closed trades, count</p>
+      <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="closed_trades" data-source="scoreboard" data-field="closed_trades" data-where="strategy=All">—</p>
+    </div>
+  </div>
+
+  <div class="pt-two">
+    <section class="pt-card" id="equity-card" data-embeddable>
+      <h2>Paper P&amp;L by strategy</h2>
+      <p class="pt-sub">Closed profit plus open positions at each day's close, in dollars.</p>
+      <ul class="pt-legend" data-legend="equity">
+        <li><button type="button" data-series="A" aria-pressed="false"><span class="pt-sw"></span>Spreads A (current plan)</button></li>
+        <li><button type="button" data-series="B" aria-pressed="false"><span class="pt-sw"></span>Spreads B (2% below)</button></li>
+        <li><button type="button" data-series="C" aria-pressed="false"><span class="pt-sw"></span>Spreads C (4% below)</button></li>
+        <li><button type="button" data-series="D" aria-pressed="false"><span class="pt-sw"></span>Spreads D (take profit)</button></li>
+        <li><button type="button" data-series="TLT" aria-pressed="false"><span class="pt-sw"></span>TLT month-end</button></li>
+        <li><button type="button" data-series="MNQ" aria-pressed="false"><span class="pt-sw"></span>MNQ Rule 2</button></li>
+      </ul>
+      <div class="pt-chart dash-skeleton" data-draw="equity" data-source="equity"></div>
+    </section>
+
+    <section class="pt-card" id="upcoming-card" data-embeddable>
+      <h2>Coming up</h2>
+      <p class="pt-sub">Scheduled paper actions, all at the market close.</p>
+      <ul class="pt-events dash-skeleton" data-draw="upcoming" data-source="upcoming"></ul>
+    </section>
+  </div>
+
+  <section class="pt-card" id="scoreboard-card" data-embeddable>
+    <h2>Scoreboard</h2>
+    <p class="pt-sub">Each strategy runs on its own simulated money: spreads about $1,700 to $1,850 at risk each, TLT $3,000, MNQ one micro contract.</p>
+    <div class="pt-tablewrap">
+      <table class="pt-table" data-source="scoreboard" data-row-key="strategy">
+        <thead><tr>
+          <th data-field="name">Strategy</th>
+          <th data-field="status">Now</th>
+          <th class="pt-num" data-field="closed_trades">Closed</th>
+          <th class="pt-num" data-field="wins">Wins</th>
+          <th class="pt-num" data-field="closed_pnl">Closed P&amp;L</th>
+          <th class="pt-num" data-field="open_pnl">Open P&amp;L</th>
+          <th class="pt-num" data-field="total_pnl">Total</th>
+        </tr></thead>
+        <tbody data-draw="scoreboard"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pt-card" id="trades-card" data-embeddable>
+    <h2>Trade log</h2>
+    <p class="pt-sub">Newest first. Open trades show their value at the latest close.</p>
+    <div class="pt-tablewrap">
+      <table class="pt-table" data-source="trades" data-row-key="id">
+        <thead><tr>
+          <th data-field="strategy">Strategy</th>
+          <th data-field="opened">Opened</th>
+          <th data-field="closed">Closed</th>
+          <th data-field="position">Position</th>
+          <th data-field="status">Status</th>
+          <th class="pt-num" data-field="pnl">P&amp;L</th>
+        </tr></thead>
+        <tbody data-draw="trades"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="pt-two">
+    <section class="pt-card" id="bt-spreads-card" data-embeddable>
+      <h2>Backtest: monthly SPY put spreads</h2>
+      <p class="pt-sub">Running total per entry day, 36 months tested (2022, Dec 2024 to Aug 2025, Sep 2025 to Dec 2026). Breaks mark the untested gap.</p>
+      <ul class="pt-legend" data-legend="bt-spreads">
+        <li><button type="button" data-series="Spreads A" aria-pressed="false"><span class="pt-sw"></span>Spreads A (current plan)</button></li>
+        <li><button type="button" data-series="Spreads B" aria-pressed="false"><span class="pt-sw"></span>Spreads B (2% below)</button></li>
+      </ul>
+      <div class="pt-chart dash-skeleton" data-draw="bt-spreads" data-source="backtest"></div>
+    </section>
+    <section class="pt-card" id="bt-mnq-card" data-embeddable>
+      <h2>Backtest: MNQ Rule 2</h2>
+      <p class="pt-sub">Running total by month on NQ 1-minute data, Dec 2022 to Dec 2025, 1 micro contract after $3 a round trip. It missed its pass bar (t 1.85), so treat it as a lead.</p>
+      <div class="pt-chart dash-skeleton" data-draw="bt-mnq" data-source="backtest"></div>
+    </section>
+  </div>
+
+  <details class="pt-card" id="rules">
+    <summary>The rules being tracked</summary>
+    <p class="pt-note"><b>Spreads (A to D):</b> on the first trading day after each monthly options expiration, only if SPY is above its 20-day average, sell a SPY put below the price and buy one lower, about 4 weeks out. A: 3% below, $10 wide, close if it costs 2x the credit. B: 2% below, stop 2.5x. C: 4% below, $5 wide, 4 spreads, stop 2.5x. D: like A, plus take profit once 75% of the credit is captured.</p>
+    <p class="pt-note"><b>TLT month-end:</b> buy TLT at the close 4 trading days before the month's last trading day, sell at that last close.</p>
+    <p class="pt-note"><b>MNQ Rule 2:</b> noise-band intraday momentum on 1 micro Nasdaq contract, replayed after each close on QQQ 5-minute bars as a stand-in for NQ. Long above the day's noise band, short below, checked every 30 minutes, flat by 3:55 PM ET.</p>
+  </details>
+</div>
+
+<script>
+  window.PT = (function () {
+    const SERIES = ['A', 'B', 'C', 'D', 'TLT', 'MNQ'];
+    const color = (k) => dash.colors[Math.max(0, SERIES.indexOf(k)) % dash.colors.length];
+    const usd = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + '$' + d3.format(',.0f')(Math.abs(v));
+    const parse = d3.utcParse('%Y-%m-%d');
+    const fmtDay = d3.utcFormat('%b %-d, %Y');
+    const picked = {};
+    function fail(el, s) {
+      el.classList.remove('dash-skeleton');
+      if (s.status === 'loading') { el.classList.add('dash-skeleton'); return true; }
+      if (s.status !== 'ok') {
+        const p = document.createElement('p'); p.className = 'pt-fail';
+        p.textContent = s.status === 'error' ? "Couldn't load this data." : '—';
+        el.replaceChildren(p); return true;
+      }
+      return false;
+    }
+    function legend(name, seriesColor) {
+      document.querySelectorAll(`[data-legend="${name}"] button`).forEach((b) => {
+        const k = b.dataset.series;
+        b.querySelectorAll('.pt-sw').forEach((s) => { s.style.background = seriesColor(k); });
+      });
+    }
+    function wireLegend(name, rerender) {
+      document.querySelectorAll(`[data-legend="${name}"] button`).forEach((b) => {
+        const k = b.dataset.series;
+        b.addEventListener('click', () => { picked[name] = picked[name] === k ? null : k; rerender(); });
+        b.addEventListener('mouseenter', (e) => { if (e.pointerType !== 'touch') { picked[name + ':h'] = k; rerender(); } });
+        b.addEventListener('mouseleave', () => { picked[name + ':h'] = null; rerender(); });
+        b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { picked[name + ':h'] = k; rerender(); } });
+        b.addEventListener('blur', () => { picked[name + ':h'] = null; rerender(); });
+      });
+    }
+    function active(name) { return picked[name + ':h'] || picked[name] || null; }
+    function syncLegend(name) {
+      document.querySelectorAll(`[data-legend="${name}"] button`).forEach((b) => {
+        b.setAttribute('aria-pressed', picked[name] === b.dataset.series ? 'true' : 'false');
+      });
+    }
+    // rows: [{x: Date, y: number, k: series}], opts: {label, seriesColor, legendName, breakDays, yLabel}
+    function lineChart(el, rows, opts) {
+      el.replaceChildren();
+      const W = el.clientWidth || 600, H = 260;
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+        .attr('role', 'img').attr('aria-label', opts.label);
+      const tip = d3.select(el).append('div').attr('class', 'pt-tip').style('display', 'none');
+      if (!rows.length) {
+        svg.append('text').attr('x', 8).attr('y', 24).text(opts.empty || 'No data yet.');
+        return;
+      }
+      const ext = d3.extent(rows, (r) => r.y);
+      const y = d3.scaleLinear().domain([Math.min(0, ext[0]), Math.max(0, ext[1])]).nice();
+      const probe = svg.append('g');
+      const ticksY = y.ticks(5);
+      const wMax = d3.max(ticksY, (t) => { const n = probe.append('text').text(usd(t)); const w = n.node().getComputedTextLength(); n.remove(); return w; }) || 40;
+      probe.remove();
+      const m = { l: wMax + 10, r: 12, t: 8, b: 24 };
+      const xs = d3.extent(rows, (r) => r.x);
+      if (+xs[0] === +xs[1]) { xs[0] = d3.utcDay.offset(xs[0], -1); xs[1] = d3.utcDay.offset(xs[1], 1); }
+      const x = d3.scaleUtc().domain(xs).range([m.l, W - m.r]);
+      y.range([H - m.b, m.t]);
+      svg.append('g').attr('class', 'pt-grid').attr('transform', `translate(${m.l},0)`)
+        .call(d3.axisLeft(y).tickValues(ticksY).tickSize(-(W - m.l - m.r)).tickFormat(''))
+        .call((g) => g.select('.domain').remove());
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticksY).tickFormat(usd).tickSizeOuter(0))
+        .call((g) => g.select('.domain').remove());
+      const nT = Math.max(2, Math.min(6, Math.floor((W - m.l - m.r) / 90)));
+      svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(nT).tickSizeOuter(0));
+      svg.append('line').attr('class', 'pt-zero').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+      const groups = d3.group(rows, (r) => r.k);
+      const act = opts.legendName ? active(opts.legendName) : null;
+      const gap = (opts.breakDays || 9999) * 864e5;
+      const line = d3.line().defined((r) => !r.gap).x((r) => x(r.x)).y((r) => y(r.y));
+      for (const [k, pts] of groups) {
+        pts.sort((a, b) => a.x - b.x);
+        const withGaps = [];
+        pts.forEach((p, i) => { if (i && p.x - pts[i - 1].x > gap) withGaps.push({ gap: true }); withGaps.push(p); });
+        svg.append('path').attr('fill', 'none').style('stroke', opts.seriesColor(k))
+          .attr('stroke-width', act === k ? 3 : 2).attr('stroke-linejoin', 'round')
+          .style('opacity', act && act !== k ? 0.2 : 1).attr('d', line(withGaps));
+        if (pts.length < 3) svg.append('g').selectAll('circle').data(pts).join('circle')
+          .attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', 4).style('fill', opts.seriesColor(k))
+          .style('stroke', 'var(--color-panel)').attr('stroke-width', 2).style('opacity', act && act !== k ? 0.2 : 1);
+      }
+      const dates = Array.from(new Set(rows.map((r) => +r.x))).sort((a, b) => a - b);
+      const cross = svg.append('line').style('stroke', 'var(--cds-chart-reference)').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+      svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', (e) => {
+          const [px] = d3.pointer(e); const t = +x.invert(px);
+          const i = d3.bisectCenter(dates, t); const d = dates[i];
+          const at = rows.filter((r) => +r.x === d).sort((a, b) => b.y - a.y);
+          cross.style('display', null).attr('x1', x(d)).attr('x2', x(d));
+          tip.style('display', null).html('');
+          tip.append('div').attr('class', 'pt-tip-date').text(fmtDay(new Date(d)));
+          at.forEach((r) => { const row = tip.append('div'); row.append('span').attr('class', 'pt-sw').style('background', opts.seriesColor(r.k)); row.append('span').text(`${opts.name ? opts.name(r.k) : r.k}  ${usd(r.y)}`); });
+          const tw = tip.node().offsetWidth; let left = x(d) + 12; if (left + tw > W) left = x(d) - tw - 12;
+          tip.style('left', Math.max(0, left) + 'px').style('top', '8px');
+        })
+        .on('pointerleave', () => { tip.style('display', 'none'); cross.style('display', 'none'); });
+    }
+    return { SERIES, color, usd, parse, fmtDay, fail, lineChart, legend, wireLegend, syncLegend };
+  })();
+</script>
+
+<script>
+  dash.draw('lede-total', (el) => {
+    const s = dash.data('scoreboard');
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    const r = s.data.find((d) => d.strategy === 'All');
+    el.textContent = r ? PT.usd(+r.total_pnl) : '—';
+  });
+  dash.draw('lede-leader', (el) => {
+    const s = dash.data('scoreboard');
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = s.data.filter((d) => d.strategy !== 'All');
+    const best = rows.slice().sort((a, b) => +b.total_pnl - +a.total_pnl)[0];
+    el.textContent = best ? best.name.split(':')[0] : '—';
+  });
+  dash.draw('kpi', (el) => {
+    const s = dash.data('scoreboard');
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? "Couldn't load" : '—'; return; }
+    const r = s.data.find((d) => d.strategy === 'All'); const k = el.dataset.kpi;
+    if (!r) { el.textContent = '—'; return; }
+    const v = +r[k];
+    el.textContent = k === 'closed_trades' ? d3.format(',')(v) : PT.usd(v);
+    el.classList.toggle('pt-pos', k !== 'closed_trades' && v > 0);
+    el.classList.toggle('pt-neg', k !== 'closed_trades' && v < 0);
+  });
+
+  PT.legend('equity', PT.color);
+  PT.wireLegend('equity', () => { PT.syncLegend('equity'); dash.draw('equity'); });
+  dash.draw('equity', (el) => {
+    const s = dash.data('equity');
+    if (PT.fail(el, s)) return;
+    const names = { A: 'Spreads A', B: 'Spreads B', C: 'Spreads C', D: 'Spreads D', TLT: 'TLT', MNQ: 'MNQ' };
+    const rows = s.data.map((r) => ({ x: PT.parse(r.date), y: +r.pnl, k: r.strategy })).filter((r) => r.x);
+    PT.lineChart(el, rows, { label: 'Line chart of paper profit and loss by strategy over time, in dollars', seriesColor: PT.color,
+      legendName: 'equity', name: (k) => names[k] || k, empty: 'No paper results yet.' });
+  });
+
+  dash.draw('upcoming', (el) => {
+    const s = dash.data('upcoming');
+    if (PT.fail(el, s)) return;
+    const fmt = d3.utcFormat('%a %b %-d');
+    el.replaceChildren(...s.data.map((r) => {
+      const li = document.createElement('li');
+      const w = document.createElement('span'); w.className = 'pt-when'; const dt = PT.parse(r.date); w.textContent = dt ? fmt(dt) : r.date;
+      const e = document.createElement('span'); e.textContent = r.event;
+      li.append(w, e); return li;
+    }));
+    if (!s.data.length) { const li = document.createElement('li'); li.textContent = 'Nothing scheduled.'; el.append(li); }
+  });
+
+  function cell(text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; }
+  function money(v) { const td = cell(PT.usd(+v), 'pt-num'); if (+v > 0) td.classList.add('pt-pos'); if (+v < 0) td.classList.add('pt-neg'); return td; }
+
+  dash.draw('scoreboard', (tb) => {
+    const s = dash.data('scoreboard');
+    if (s.status !== 'ok') { tb.replaceChildren(); const tr = document.createElement('tr'); tr.append(cell(s.status === 'error' ? "Couldn't load the scoreboard." : 'Loading…')); tb.append(tr); return; }
+    tb.replaceChildren(...s.data.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.strategy; if (r.strategy === 'All') tr.className = 'pt-total';
+      tr.append(cell(r.name), cell(r.status), cell(d3.format(',')(+r.closed_trades), 'pt-num'), cell(d3.format(',')(+r.wins), 'pt-num'),
+        money(r.closed_pnl), money(r.open_pnl), money(r.total_pnl));
+      return tr;
+    }));
+  });
+
+  dash.draw('trades', (tb) => {
+    const s = dash.data('trades');
+    if (s.status !== 'ok') { tb.replaceChildren(); const tr = document.createElement('tr'); tr.append(cell(s.status === 'error' ? "Couldn't load the trade log." : 'Loading…')); tb.append(tr); return; }
+    tb.replaceChildren(...s.data.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.id;
+      const o = PT.parse(r.opened), c = r.closed ? PT.parse(r.closed) : null;
+      tr.append(cell(r.strategy), cell(o ? PT.fmtDay(o) : r.opened), cell(c ? PT.fmtDay(c) : '—'), cell(r.position), cell(r.status), money(r.pnl));
+      return tr;
+    }));
+    if (!s.data.length) { const tr = document.createElement('tr'); tr.append(cell('No trades yet.')); tb.append(tr); }
+  });
+
+  const btColor = (k) => (k === 'Spreads A' ? PT.color('A') : k === 'Spreads B' ? PT.color('B') : PT.color('MNQ'));
+  PT.legend('bt-spreads', btColor);
+  PT.wireLegend('bt-spreads', () => { PT.syncLegend('bt-spreads'); dash.draw('bt-spreads'); });
+  dash.draw('bt-spreads', (el) => {
+    const s = dash.data('backtest');
+    if (PT.fail(el, s)) return;
+    const rows = s.data.filter((r) => r.curve.startsWith('Spreads')).map((r) => ({ x: PT.parse(r.date), y: +r.cum, k: r.curve })).filter((r) => r.x);
+    PT.lineChart(el, rows, { label: 'Line chart of backtested running profit for spread variants A and B, 2022 to 2026', seriesColor: btColor,
+      legendName: 'bt-spreads', breakDays: 120 });
+  });
+  dash.draw('bt-mnq', (el) => {
+    const s = dash.data('backtest');
+    if (PT.fail(el, s)) return;
+    const rows = s.data.filter((r) => r.curve === 'MNQ Rule 2').map((r) => ({ x: PT.parse(r.date), y: +r.cum, k: r.curve })).filter((r) => r.x);
+    PT.lineChart(el, rows, { label: 'Line chart of backtested running profit for MNQ Rule 2 by month, 2022 to 2025', seriesColor: btColor });
+  });
+</script>

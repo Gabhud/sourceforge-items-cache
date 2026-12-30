@@ -1,0 +1,650 @@
+[
+{
+"curve": "Spreads A",
+"date": "2021-12-20",
+"pnl": 0,
+"cum": 0
+},
+{
+"curve": "Spreads A",
+"date": "2022-01-24",
+"pnl": 0,
+"cum": 0
+},
+{
+"curve": "Spreads A",
+"date": "2022-02-22",
+"pnl": 0,
+"cum": 0
+},
+{
+"curve": "Spreads A",
+"date": "2022-03-21",
+"pnl": 318,
+"cum": 318
+},
+{
+"curve": "Spreads A",
+"date": "2022-04-18",
+"pnl": 0,
+"cum": 318
+},
+{
+"curve": "Spreads A",
+"date": "2022-05-23",
+"pnl": 0,
+"cum": 318
+},
+{
+"curve": "Spreads A",
+"date": "2022-06-21",
+"pnl": 0,
+"cum": 318
+},
+{
+"curve": "Spreads A",
+"date": "2022-07-18",
+"pnl": 422,
+"cum": 740
+},
+{
+"curve": "Spreads A",
+"date": "2022-08-22",
+"pnl": -454,
+"cum": 286
+},
+{
+"curve": "Spreads A",
+"date": "2022-09-19",
+"pnl": 0,
+"cum": 286
+},
+{
+"curve": "Spreads A",
+"date": "2022-10-24",
+"pnl": 528,
+"cum": 814
+},
+{
+"curve": "Spreads A",
+"date": "2022-11-21",
+"pnl": 168,
+"cum": 982
+},
+{
+"curve": "Spreads A",
+"date": "2024-12-23",
+"pnl": 0,
+"cum": 982
+},
+{
+"curve": "Spreads A",
+"date": "2025-01-21",
+"pnl": 390,
+"cum": 1372
+},
+{
+"curve": "Spreads A",
+"date": "2025-02-24",
+"pnl": 0,
+"cum": 1372
+},
+{
+"curve": "Spreads A",
+"date": "2025-03-24",
+"pnl": 0,
+"cum": 1372
+},
+{
+"curve": "Spreads A",
+"date": "2025-04-21",
+"pnl": 0,
+"cum": 1372
+},
+{
+"curve": "Spreads A",
+"date": "2025-05-19",
+"pnl": 284,
+"cum": 1656
+},
+{
+"curve": "Spreads A",
+"date": "2025-06-23",
+"pnl": 258,
+"cum": 1914
+},
+{
+"curve": "Spreads A",
+"date": "2025-07-21",
+"pnl": 240,
+"cum": 2154
+},
+{
+"curve": "Spreads A",
+"date": "2025-08-18",
+"pnl": 266,
+"cum": 2420
+},
+{
+"curve": "Spreads A",
+"date": "2025-09-22",
+"pnl": 186,
+"cum": 2606
+},
+{
+"curve": "Spreads A",
+"date": "2025-10-20",
+"pnl": 286,
+"cum": 2892
+},
+{
+"curve": "Spreads A",
+"date": "2025-11-24",
+"pnl": 0,
+"cum": 2892
+},
+{
+"curve": "Spreads A",
+"date": "2025-12-22",
+"pnl": 216,
+"cum": 3108
+},
+{
+"curve": "Spreads A",
+"date": "2026-01-20",
+"pnl": 0,
+"cum": 3108
+},
+{
+"curve": "Spreads A",
+"date": "2026-02-23",
+"pnl": 0,
+"cum": 3108
+},
+{
+"curve": "Spreads A",
+"date": "2026-03-23",
+"pnl": 0,
+"cum": 3108
+},
+{
+"curve": "Spreads A",
+"date": "2026-04-20",
+"pnl": 302,
+"cum": 3410
+},
+{
+"curve": "Spreads A",
+"date": "2026-05-18",
+"pnl": 344,
+"cum": 3754
+},
+{
+"curve": "Spreads A",
+"date": "2026-06-22",
+"pnl": -260,
+"cum": 3494
+},
+{
+"curve": "Spreads A",
+"date": "2026-07-20",
+"pnl": -306,
+"cum": 3188
+},
+{
+"curve": "Spreads A",
+"date": "2026-08-24",
+"pnl": 220,
+"cum": 3408
+},
+{
+"curve": "Spreads A",
+"date": "2026-09-21",
+"pnl": 206,
+"cum": 3614
+},
+{
+"curve": "Spreads A",
+"date": "2026-10-19",
+"pnl": 0,
+"cum": 3614
+},
+{
+"curve": "Spreads A",
+"date": "2026-11-23",
+"pnl": 0,
+"cum": 3614
+},
+{
+"curve": "Spreads B",
+"date": "2021-12-20",
+"pnl": 0,
+"cum": 0
+},
+{
+"curve": "Spreads B",
+"date": "2022-01-24",
+"pnl": 0,
+"cum": 0
+},
+{
+"curve": "Spreads B",
+"date": "2022-02-22",
+"pnl": 0,
+"cum": 0
+},
+{
+"curve": "Spreads B",
+"date": "2022-03-21",
+"pnl": 404,
+"cum": 404
+},
+{
+"curve": "Spreads B",
+"date": "2022-04-18",
+"pnl": 0,
+"cum": 404
+},
+{
+"curve": "Spreads B",
+"date": "2022-05-23",
+"pnl": 0,
+"cum": 404
+},
+{
+"curve": "Spreads B",
+"date": "2022-06-21",
+"pnl": 0,
+"cum": 404
+},
+{
+"curve": "Spreads B",
+"date": "2022-07-18",
+"pnl": 504,
+"cum": 908
+},
+{
+"curve": "Spreads B",
+"date": "2022-08-22",
+"pnl": -828,
+"cum": 80
+},
+{
+"curve": "Spreads B",
+"date": "2022-09-19",
+"pnl": 0,
+"cum": 80
+},
+{
+"curve": "Spreads B",
+"date": "2022-10-24",
+"pnl": 948,
+"cum": 1028
+},
+{
+"curve": "Spreads B",
+"date": "2022-11-21",
+"pnl": 168,
+"cum": 1196
+},
+{
+"curve": "Spreads B",
+"date": "2024-12-23",
+"pnl": 0,
+"cum": 1196
+},
+{
+"curve": "Spreads B",
+"date": "2025-01-21",
+"pnl": 352,
+"cum": 1548
+},
+{
+"curve": "Spreads B",
+"date": "2025-02-24",
+"pnl": 0,
+"cum": 1548
+},
+{
+"curve": "Spreads B",
+"date": "2025-03-24",
+"pnl": 0,
+"cum": 1548
+},
+{
+"curve": "Spreads B",
+"date": "2025-04-21",
+"pnl": 0,
+"cum": 1548
+},
+{
+"curve": "Spreads B",
+"date": "2025-05-19",
+"pnl": 378,
+"cum": 1926
+},
+{
+"curve": "Spreads B",
+"date": "2025-06-23",
+"pnl": 440,
+"cum": 2366
+},
+{
+"curve": "Spreads B",
+"date": "2025-07-21",
+"pnl": 304,
+"cum": 2670
+},
+{
+"curve": "Spreads B",
+"date": "2025-08-18",
+"pnl": 324,
+"cum": 2994
+},
+{
+"curve": "Spreads B",
+"date": "2025-09-22",
+"pnl": 300,
+"cum": 3294
+},
+{
+"curve": "Spreads B",
+"date": "2025-10-20",
+"pnl": 382,
+"cum": 3676
+},
+{
+"curve": "Spreads B",
+"date": "2025-11-24",
+"pnl": 0,
+"cum": 3676
+},
+{
+"curve": "Spreads B",
+"date": "2025-12-22",
+"pnl": 248,
+"cum": 3924
+},
+{
+"curve": "Spreads B",
+"date": "2026-01-20",
+"pnl": 0,
+"cum": 3924
+},
+{
+"curve": "Spreads B",
+"date": "2026-02-23",
+"pnl": 0,
+"cum": 3924
+},
+{
+"curve": "Spreads B",
+"date": "2026-03-23",
+"pnl": 0,
+"cum": 3924
+},
+{
+"curve": "Spreads B",
+"date": "2026-04-20",
+"pnl": 370,
+"cum": 4294
+},
+{
+"curve": "Spreads B",
+"date": "2026-05-18",
+"pnl": 406,
+"cum": 4700
+},
+{
+"curve": "Spreads B",
+"date": "2026-06-22",
+"pnl": 368,
+"cum": 5068
+},
+{
+"curve": "Spreads B",
+"date": "2026-07-20",
+"pnl": 338,
+"cum": 5406
+},
+{
+"curve": "Spreads B",
+"date": "2026-08-24",
+"pnl": 338,
+"cum": 5744
+},
+{
+"curve": "Spreads B",
+"date": "2026-09-21",
+"pnl": 264,
+"cum": 6008
+},
+{
+"curve": "Spreads B",
+"date": "2026-10-19",
+"pnl": 0,
+"cum": 6008
+},
+{
+"curve": "Spreads B",
+"date": "2026-11-23",
+"pnl": 0,
+"cum": 6008
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-01-01",
+"pnl": 450,
+"cum": 450
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-02-01",
+"pnl": -55,
+"cum": 395
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-03-01",
+"pnl": 279,
+"cum": 674
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-04-01",
+"pnl": 310,
+"cum": 984
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-05-01",
+"pnl": 778,
+"cum": 1761
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-06-01",
+"pnl": 796,
+"cum": 2558
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-07-01",
+"pnl": 440,
+"cum": 2998
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-08-01",
+"pnl": 894,
+"cum": 3892
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-09-01",
+"pnl": -34,
+"cum": 3858
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-10-01",
+"pnl": -57,
+"cum": 3801
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-11-01",
+"pnl": 295,
+"cum": 4096
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2023-12-01",
+"pnl": -573,
+"cum": 3523
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-01-01",
+"pnl": 248,
+"cum": 3771
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-02-01",
+"pnl": -194,
+"cum": 3578
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-03-01",
+"pnl": -209,
+"cum": 3368
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-04-01",
+"pnl": 1035,
+"cum": 4404
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-05-01",
+"pnl": -203,
+"cum": 4200
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-06-01",
+"pnl": -68,
+"cum": 4132
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-07-01",
+"pnl": 800,
+"cum": 4932
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-08-01",
+"pnl": -856,
+"cum": 4076
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-09-01",
+"pnl": 696,
+"cum": 4773
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-10-01",
+"pnl": 601,
+"cum": 5374
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-11-01",
+"pnl": 140,
+"cum": 5514
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2024-12-01",
+"pnl": 787,
+"cum": 6300
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-01-01",
+"pnl": 105,
+"cum": 6406
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-02-01",
+"pnl": 666,
+"cum": 7072
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-03-01",
+"pnl": 785,
+"cum": 7856
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-04-01",
+"pnl": 3622,
+"cum": 11478
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-05-01",
+"pnl": -510,
+"cum": 10968
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-06-01",
+"pnl": -357,
+"cum": 10611
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-07-01",
+"pnl": -515,
+"cum": 10096
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-08-01",
+"pnl": 447,
+"cum": 10543
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-09-01",
+"pnl": -1484,
+"cum": 9059
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-10-01",
+"pnl": 642,
+"cum": 9701
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-11-01",
+"pnl": 928,
+"cum": 10628
+},
+{
+"curve": "MNQ Rule 2",
+"date": "2025-12-01",
+"pnl": -634,
+"cum": 9994
+}
+]
