@@ -132,6 +132,7 @@ def write_readme(L):
             spy = next(iter(ms.values()))['spy']
             lines.append(f"| {d} | {spy:.2f} | " + ' | '.join(usd(ms[s]['open_pnl']) if s in ms else '' for s in STRATS) + ' |')
     lines += tlt_readme(L)
+    import nqband; lines += nqband.readme(L)
     open(os.path.join(HERE, 'README.md'), 'w').write('\n'.join(lines) + '\n')
 
 # ---------------- TLT month-end ----------------

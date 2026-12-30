@@ -45,3 +45,9 @@ B, C and D were added on 2026-12-30 and opened at the 2026-12-21 closing prices,
 Buy TLT at the close 4 trading days before the last trading day of each month, sell at that last close. $3,000 a trade. Backtest 2010-2026: +0.37% a hold, t 3.67, 61% wins.
 
 No trades yet. First buy: 2027-01-25, sell 2027-01-29.
+
+## Rule 2: noise-band momentum, 1 MNQ (paper)
+
+Replayed after each close on QQQ 5-minute bars as a stand-in for NQ. Rules frozen as pre-registered. Backtest on NQ 1-minute 2023-2025: +$15 a trade, +$9,994 over 665 trades, worst drop -$3,048, but it missed its pass bar (t 1.85).
+
+Starts with the next trading day.
