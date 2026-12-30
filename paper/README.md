@@ -39,3 +39,9 @@ B, C and D were added on 2026-12-30 and opened at the 2026-12-21 closing prices,
 | 2026-12-28 | 738.72 | +$108 | +$126 | +$64 | +$108 |
 | 2026-12-29 | 736.25 | +$90 | +$106 | +$60 | +$90 |
 | 2026-12-30 | 729.59 | +$12 | +$2 | +$4 | +$12 |
+
+## TLT month-end (paper)
+
+Buy TLT at the close 4 trading days before the last trading day of each month, sell at that last close. $3,000 a trade. Backtest 2010-2026: +0.37% a hold, t 3.67, 61% wins.
+
+No trades yet. First buy: 2027-01-25, sell 2027-01-29.

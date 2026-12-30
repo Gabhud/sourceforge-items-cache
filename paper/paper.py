@@ -10,7 +10,14 @@ Usage:
   python3 paper.py settle STRAT DATE SPY_CLOSE_ON_EXPIRY
   python3 paper.py skip   DATE SPY SMA20
   python3 paper.py strikes SPY            (prints each variant's strikes for an entry at this SPY price)
+
+TLT month-end (separate paper trade): buy TLT at the close 4 trading days before the month's last trading
+day, sell at the last trading day's close. $3,000 per trade, whole shares, 0.03% round-trip cost.
+  python3 paper.py tlt-today DATE          (prints BUY, SELL or NONE for that date)
+  python3 paper.py tlt-buy   DATE PRICE
+  python3 paper.py tlt-sell  DATE PRICE
 """
+import datetime as dt
 import json, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEDGER = os.path.join(HERE, 'ledger.json')
@@ -124,12 +131,65 @@ def write_readme(L):
             ms = {m['strategy']: m for m in L['marks'] if m['date'] == d}
             spy = next(iter(ms.values()))['spy']
             lines.append(f"| {d} | {spy:.2f} | " + ' | '.join(usd(ms[s]['open_pnl']) if s in ms else '' for s in STRATS) + ' |')
+    lines += tlt_readme(L)
     open(os.path.join(HERE, 'README.md'), 'w').write('\n'.join(lines) + '\n')
+
+# ---------------- TLT month-end ----------------
+TLT_CAPITAL, TLT_COST, TLT_HOLD = 3000, 0.0003, 4
+HOLIDAYS = {  # NYSE full-day closures
+    '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05',
+    '2027-09-06', '2027-11-25', '2027-12-24',
+    '2028-01-17', '2028-02-21', '2028-04-14', '2028-05-29', '2028-06-19', '2028-07-04', '2028-09-04',
+    '2028-11-23', '2028-12-25'}
+
+def trading_days(year, month):
+    d = dt.date(year, month, 1); out = []
+    while d.month == month:
+        if d.weekday() < 5 and d.isoformat() not in HOLIDAYS: out.append(d.isoformat())
+        d += dt.timedelta(days=1)
+    return out
+
+def tlt_action(date):
+    y, m = int(date[:4]), int(date[5:7])
+    td = trading_days(y, m)
+    if date not in td: return 'NONE'
+    if date == td[-1]: return 'SELL'
+    if date == td[-1 - TLT_HOLD]: return 'BUY'
+    return 'NONE'
+
+def tlt_buy(L, date, price):
+    T = L.setdefault('tlt', [])
+    if any(t['status'] == 'open' for t in T): sys.exit('TLT position already open')
+    p = float(price); sh = int(TLT_CAPITAL // p)
+    T.append(dict(bought=date, buy_price=p, shares=sh, status='open'))
+    print(f'TLT BUY {date}: {sh} shares at {p:.2f} (${sh*p:,.0f})')
+
+def tlt_sell(L, date, price):
+    t = next((t for t in L.get('tlt', []) if t['status'] == 'open'), None)
+    if not t: print('TLT: nothing open'); return
+    p = float(price); pnl = round(t['shares'] * (p - t['buy_price']) - TLT_COST * t['shares'] * t['buy_price'])
+    t.update(sold=date, sell_price=p, status='closed', pnl=pnl)
+    print(f'TLT SELL {date}: {t["shares"]} shares at {p:.2f}, P&L ${pnl}')
+
+def tlt_readme(L):
+    T = L.get('tlt', [])
+    out = ['', '## TLT month-end (paper)', '',
+           'Buy TLT at the close 4 trading days before the last trading day of each month, sell at that last close. '
+           '$3,000 a trade. Backtest 2010-2026: +0.37% a hold, t 3.67, 61% wins.', '']
+    if not T: return out + ['No trades yet. First buy: 2027-01-25, sell 2027-01-29.']
+    out += ['| Bought | Price | Shares | Sold | Price | P&L |', '|---|---|---|---|---|---|']
+    for t in T:
+        out.append(f"| {t['bought']} | {t['buy_price']:.2f} | {t['shares']} | {t.get('sold','open')} | "
+                   f"{t.get('sell_price', 0):.2f} | {usd(t['pnl']) if 'pnl' in t else 'open'} |")
+    out.append(f"\nClosed P&L: {usd(sum(t.get('pnl', 0) for t in T))}")
+    return out
 
 if __name__ == '__main__':
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == 'strikes':
         strikes(*args); sys.exit()
+    if cmd == 'tlt-today':
+        print(tlt_action(*args)); sys.exit()
     L = load()
-    {'open': open_trade, 'mark': mark, 'settle': settle, 'skip': skip}[cmd](L, *args)
+    {'open': open_trade, 'mark': mark, 'settle': settle, 'skip': skip, 'tlt-buy': tlt_buy, 'tlt-sell': tlt_sell}[cmd](L, *args)
     save(L)
