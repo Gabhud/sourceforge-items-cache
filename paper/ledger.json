@@ -10,7 +10,53 @@
    "credit": 1.13,
    "stop_debit": 2.26,
    "status": "open",
-   "natural_credit": 1.13
+   "natural_credit": 1.13,
+   "strategy": "A"
+  },
+  {
+   "strategy": "B",
+   "opened": "2026-12-21",
+   "expiry": "2027-01-15",
+   "spy_at_open": 731.57,
+   "short_k": 715.0,
+   "long_k": 705.0,
+   "qty": 2,
+   "credit": 1.4,
+   "stop_debit": 3.5,
+   "tp_debit": null,
+   "status": "open",
+   "natural_credit": null,
+   "note": "added 2026-12-30 at 2026-12-21 closing prices"
+  },
+  {
+   "strategy": "C",
+   "opened": "2026-12-21",
+   "expiry": "2027-01-15",
+   "spy_at_open": 731.57,
+   "short_k": 700.0,
+   "long_k": 695.0,
+   "qty": 4,
+   "credit": 0.39,
+   "stop_debit": 0.98,
+   "tp_debit": null,
+   "status": "open",
+   "natural_credit": null,
+   "note": "added 2026-12-30 at 2026-12-21 closing prices"
+  },
+  {
+   "strategy": "D",
+   "opened": "2026-12-21",
+   "expiry": "2027-01-15",
+   "spy_at_open": 731.57,
+   "short_k": 710.0,
+   "long_k": 700.0,
+   "qty": 2,
+   "credit": 1.13,
+   "stop_debit": 2.26,
+   "tp_debit": 0.28,
+   "status": "open",
+   "natural_credit": null,
+   "note": "added 2026-12-30 at 2026-12-21 closing prices"
   }
  ],
  "marks": [
@@ -19,42 +65,192 @@
    "spy": 728.69,
    "debit": 1.39,
    "open_pnl": -52,
-   "natural_debit": 1.41
+   "natural_debit": 1.41,
+   "strategy": "A"
   },
   {
    "date": "2026-12-23",
    "spy": 734.46,
    "debit": 0.89,
    "open_pnl": 48,
-   "natural_debit": 0.88
+   "natural_debit": 0.88,
+   "strategy": "A"
   },
   {
    "date": "2026-12-24",
    "spy": 740.11,
    "debit": 0.65,
    "open_pnl": 96,
-   "natural_debit": 0.66
+   "natural_debit": 0.66,
+   "strategy": "A"
   },
   {
    "date": "2026-12-28",
    "spy": 738.72,
    "debit": 0.59,
    "open_pnl": 108,
-   "natural_debit": 0.58
+   "natural_debit": 0.58,
+   "strategy": "A"
   },
   {
    "date": "2026-12-29",
    "spy": 736.25,
    "debit": 0.68,
    "open_pnl": 90,
-   "natural_debit": 0.65
+   "natural_debit": 0.65,
+   "strategy": "A"
   },
   {
    "date": "2026-12-30",
    "spy": 729.59,
    "debit": 1.07,
    "open_pnl": 12,
-   "natural_debit": 1.06
+   "natural_debit": 1.06,
+   "strategy": "A"
+  },
+  {
+   "strategy": "B",
+   "date": "2026-12-22",
+   "spy": 728.69,
+   "debit": 1.71,
+   "open_pnl": -62,
+   "natural_debit": null
+  },
+  {
+   "strategy": "C",
+   "date": "2026-12-22",
+   "spy": 728.69,
+   "debit": 0.53,
+   "open_pnl": -56,
+   "natural_debit": null
+  },
+  {
+   "strategy": "D",
+   "date": "2026-12-22",
+   "spy": 728.69,
+   "debit": 1.39,
+   "open_pnl": -52,
+   "natural_debit": null
+  },
+  {
+   "strategy": "B",
+   "date": "2026-12-23",
+   "spy": 734.46,
+   "debit": 1.09,
+   "open_pnl": 62,
+   "natural_debit": null
+  },
+  {
+   "strategy": "C",
+   "date": "2026-12-23",
+   "spy": 734.46,
+   "debit": 0.34,
+   "open_pnl": 20,
+   "natural_debit": null
+  },
+  {
+   "strategy": "D",
+   "date": "2026-12-23",
+   "spy": 734.46,
+   "debit": 0.89,
+   "open_pnl": 48,
+   "natural_debit": null
+  },
+  {
+   "strategy": "B",
+   "date": "2026-12-24",
+   "spy": 740.11,
+   "debit": 0.79,
+   "open_pnl": 122,
+   "natural_debit": null
+  },
+  {
+   "strategy": "C",
+   "date": "2026-12-24",
+   "spy": 740.11,
+   "debit": 0.25,
+   "open_pnl": 56,
+   "natural_debit": null
+  },
+  {
+   "strategy": "D",
+   "date": "2026-12-24",
+   "spy": 740.11,
+   "debit": 0.65,
+   "open_pnl": 96,
+   "natural_debit": null
+  },
+  {
+   "strategy": "B",
+   "date": "2026-12-28",
+   "spy": 738.72,
+   "debit": 0.77,
+   "open_pnl": 126,
+   "natural_debit": null
+  },
+  {
+   "strategy": "C",
+   "date": "2026-12-28",
+   "spy": 738.72,
+   "debit": 0.23,
+   "open_pnl": 64,
+   "natural_debit": null
+  },
+  {
+   "strategy": "D",
+   "date": "2026-12-28",
+   "spy": 738.72,
+   "debit": 0.59,
+   "open_pnl": 108,
+   "natural_debit": null
+  },
+  {
+   "strategy": "B",
+   "date": "2026-12-29",
+   "spy": 736.25,
+   "debit": 0.87,
+   "open_pnl": 106,
+   "natural_debit": null
+  },
+  {
+   "strategy": "C",
+   "date": "2026-12-29",
+   "spy": 736.25,
+   "debit": 0.24,
+   "open_pnl": 60,
+   "natural_debit": null
+  },
+  {
+   "strategy": "D",
+   "date": "2026-12-29",
+   "spy": 736.25,
+   "debit": 0.68,
+   "open_pnl": 90,
+   "natural_debit": null
+  },
+  {
+   "strategy": "B",
+   "date": "2026-12-30",
+   "spy": 729.59,
+   "debit": 1.39,
+   "open_pnl": 2,
+   "natural_debit": null
+  },
+  {
+   "strategy": "C",
+   "date": "2026-12-30",
+   "spy": 729.59,
+   "debit": 0.38,
+   "open_pnl": 4,
+   "natural_debit": null
+  },
+  {
+   "strategy": "D",
+   "date": "2026-12-30",
+   "spy": 729.59,
+   "debit": 1.07,
+   "open_pnl": 12,
+   "natural_debit": null
   }
  ],
  "skips": [

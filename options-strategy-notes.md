@@ -135,3 +135,37 @@ opened the Monday after each monthly expiration. "Stop 2x" = buy it back if it e
 - On 10/23, SPY closed at 759.97, below its 20-day average of 770.15, so the filter would skip the 10/26 entry.
   The paper trade follows the base plan as agreed.
 - Paper trading started: daily scheduled task at 4:20 PM ET; ledger in paper/.
+
+## Refinement grid (backtest run 2026-12-30)
+
+288 variations of the monthly SPY put credit spread, same 36 cycles (Dec 2021 to Nov 2026: 2022 bear market,
+Dec 2024 to Aug 2025 incl. the April crash, and Sep 2025 to Dec 2026). About $1,800 at risk per month; entry at the
+entry-day open, $0.02/leg costs, stop checked on daily closes, strikes on a $5 grid.
+
+Tested: short strike 2% / 3% / 4% below SPY; $5 or $10 wide; stop at 2x / 2.5x / 3x credit; take profit at 50% / 75%
+of credit or none; close 5 trading days early or not; 20-day filter on/off; monthly vs. a second entry every two weeks.
+
+| Variant | Total | 2022 | 2025 | Recent | Trades (wins) | Worst month | Max drawdown |
+|---|---|---|---|---|---|---|---|
+| **A. Current plan**: 3%, $10, stop 2x, filter | +$3,614 | +$982 | +$1,438 | +$1,194 | 19 (16) | -$454 | -$566 |
+| **B.** 2%, $10, stop 2.5x, filter | **+$6,008** | +$1,196 | +$1,798 | +$3,014 | 19 (18) | -$828 | -$828 |
+| 2%, $10, stop 2x, filter | +$5,438 | +$1,324 | +$1,798 | +$2,316 | 19 (17) | -$700 | -$700 |
+| 2%, $5, stop 2.5x, filter (highest total) | +$6,529 | +$655 | +$2,218 | +$3,656 | 19 (17) | -$1,255 | -$1,255 |
+| **C.** 4%, $5, stop 2.5x, filter | +$4,018 | +$1,382 | +$916 | +$1,720 | 19 (18) | -$576 | -$576 |
+| **D.** Current plan + take profit 75% | +$3,088 | +$1,070 | +$1,126 | +$892 | 19 (16) | -$454 | -$566 |
+| Current plan + take profit 50% | +$1,858 | +$624 | +$760 | +$474 | 19 (16) | -$454 | -$566 |
+| Current plan, close 5 days early | +$2,490 | +$746 | +$1,298 | +$446 | 19 (15) | -$454 | -$566 |
+| Two-week entries (best version) | +$1,879 | -$823 | +$882 | +$1,820 | 24 (16) | -$542 | -$1,950 |
+| Current plan, no filter | +$1,402 | +$818 | +$1,364 | -$780 | 36 (23) | -$1,158 | -$2,290 |
+
+Findings:
+- Closer strikes (2%) collected enough extra credit to beat 3% in every period, at the cost of a bigger worst month.
+- A slightly looser stop (2.5x) beat 2x for 2% and 4% strikes. 3x was too loose.
+- Taking profits early or closing a week early always lowered profit and never reduced the worst loss.
+- The second entry every two weeks lost money in 2022 and doubled the drawdown. Rejected.
+- The 20-day filter remained the most important rule.
+- Caveat: the best rows were picked out of 288 tries on 19 trades, so some of the edge is luck. That is why B, C and D are
+  being paper-traded next to A instead of replacing it.
+
+Paper variants started 2026-12-30 (backdated to the 2026-12-21 entry prices): A current, B 2%/$10/2.5x,
+C 4%/$5 x4/2.5x, D current + 75% take profit. See paper/README.md.
