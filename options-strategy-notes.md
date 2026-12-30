@@ -200,3 +200,19 @@ Size: about $105/year on $3,000 (about 3.5%/yr), with the money free the other ~
 - A: t 3.27 on 19 trades; bar for the ~12 versions tried when A was chosen is 2.63 (passes). Without its 10 best trades: +$216.
 - B: t 4.33; bar for 288 tries is 3.57 (passes). Without its 10 best trades: +$1,456. Survives twice our costs.
 - Both flagged for a small sample (19 trades). The 288 versions were highly correlated, so that bar is strict.
+
+## Micro-futures rules on NQ 1-minute data, tested 2026-12-31
+
+Data: user-supplied NQ 1-minute bars 2022-12-26 to 2025-12-11 (735 full sessions). Regular session only, 1 MNQ,
+$3 a round trip. Rules and pass bar written first: research/prereg-futures-2026-12-31.md. Code: research/futures_backtest.py.
+
+| | Trades | Net per MNQ | $ a trade | 2023 | 2024 | 2025 | t (bar 2.5) | Beats random | Without 10 best days | Max drop |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rule 1: channel breakout + prior-day filter | 679 | -$1,220 | -$1.80 | -$1,626 | +$6,076 | -$5,917 | -0.23 | 49% | -$9,646 | -$8,782 |
+| Rule 2: noise-band momentum | 665 | +$9,994 | +$15.03 | +$3,523 | +$2,778 | +$3,694 | 1.85 | 94.7% | +$142 | -$3,048 |
+
+- Rule 1: closed. No edge, and random entries did as well.
+- Rule 2: missed the pass bar on t, on random entries (94.7% vs 95%) and on the best-days test, but was positive in every year
+  and at twice the cost. A near miss, matching the ledger's own verdict on this idea (level 4, "ten days made 90% of the
+  profit"). Per the pre-registration it is not tuned. Next step is new data only: ES, NQ before 2023 and after 2025-12-11,
+  and a forward paper record with the settings frozen.
