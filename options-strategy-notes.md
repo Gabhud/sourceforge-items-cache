@@ -169,3 +169,34 @@ Findings:
 
 Paper variants started 2026-12-30 (backdated to the 2026-12-21 entry prices): A current, B 2%/$10/2.5x,
 C 4%/$5 x4/2.5x, D current + 75% take profit. See paper/README.md.
+
+## Ideas from the Strategy Ledger, tested 2026-12-31
+
+Rules and pass bars were written down first: research/prereg-2026-12-31.md.
+
+**Test 1. "Up day" entry gate on the monthly spreads: FAILED.** Enter only if SPY closed up on the entry day, priced at the
+entry-day close, against the same rules entered at the close without the gate.
+| | Total | 2022 | 2025 | Recent | Trades | Worst |
+|---|---|---|---|---|---|---|
+| A at the close, no gate | +$4,689 | +$1,351 | +$1,206 | +$2,132 | 19 | -$430 |
+| A at the close, up-day gate | +$2,633 | +$855 | +$966 | +$812 | 9 | $0 |
+| B at the close, no gate | +$4,761 | +$1,109 | +$1,656 | +$1,996 | 19 | -$834 |
+| B at the close, up-day gate | +$2,363 | +$855 | +$1,356 | +$152 | 9 | -$712 |
+The gate won 17 of 18 trades but skipped half the months and lowered profit in every period. Keep the current rules.
+(Entering at the close instead of the open was better for A and worse for B, so that is noise; no change.)
+
+**Test 2. TLT month-end: PASSED.** Buy TLT at the close 4 trading days before the month's last trading day, sell at the
+last day's close. Robinhood data before 2010 has fake 15-50% jumps, so 2010-2026 only (203 months).
+| | Avg per month | Excess over other days | t | 2010-17 | 2018-26 | 2023-26 | Wins |
+|---|---|---|---|---|---|---|---|
+| TLT 4 days (the pre-stated rule) | +0.37% | +0.43% | 3.67 | +0.52% | +0.34% | +0.33% | 61% |
+| TLT 2 days | +0.25% | +0.26% | 2.97 | | | | 56% |
+| TLT 6 days | +0.53% | +0.68% | 4.77 | | | | 60% |
+| IEF 4 days (check) | +0.23% | +0.26% | 4.89 | | | | 62% |
+Beat 99.9% of random 4-day holds. Years: 15 of 17 positive; 2022 -2.2%, 2026 -6.9%.
+Size: about $105/year on $3,000 (about 3.5%/yr), with the money free the other ~17 days a month.
+
+**Test 3. Ledger checker on the spread backtests.**
+- A: t 3.27 on 19 trades; bar for the ~12 versions tried when A was chosen is 2.63 (passes). Without its 10 best trades: +$216.
+- B: t 4.33; bar for 288 tries is 3.57 (passes). Without its 10 best trades: +$1,456. Survives twice our costs.
+- Both flagged for a small sample (19 trades). The 288 versions were highly correlated, so that bar is strict.
