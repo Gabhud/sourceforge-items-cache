@@ -251,6 +251,38 @@
    "debit": 1.07,
    "open_pnl": 12,
    "natural_debit": null
+  },
+  {
+   "strategy": "A",
+   "date": "2026-12-31",
+   "spy": 723.11,
+   "debit": 1.69,
+   "open_pnl": -112,
+   "natural_debit": 1.71
+  },
+  {
+   "strategy": "D",
+   "date": "2026-12-31",
+   "spy": 723.11,
+   "debit": 1.69,
+   "open_pnl": -112,
+   "natural_debit": 1.71
+  },
+  {
+   "strategy": "B",
+   "date": "2026-12-31",
+   "spy": 723.11,
+   "debit": 2.2,
+   "open_pnl": -160,
+   "natural_debit": 2.23
+  },
+  {
+   "strategy": "C",
+   "date": "2026-12-31",
+   "spy": 723.11,
+   "debit": 0.57,
+   "open_pnl": -72,
+   "natural_debit": 0.58
   }
  ],
  "skips": [
@@ -264,5 +296,19 @@
    "spy": 722.42,
    "sma20": 747.81
   }
+ ],
+ "nqband": [
+  {
+   "date": "2026-12-31",
+   "side": "short",
+   "entry": "10:30",
+   "qqq_entry": 663.99,
+   "exit": "15:30",
+   "qqq_exit": 662.89,
+   "pnl": 87.86
+  }
+ ],
+ "nqband_days": [
+  "2026-12-31"
  ]
 }
