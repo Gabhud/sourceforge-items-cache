@@ -30,7 +30,7 @@
   .pt-legend .pt-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   .pt-two { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .pt-tablewrap { overflow-x: auto; }
-  .pt-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+  .pt-table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: var(--cds-font-size-body); }
   .pt-table th, .pt-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
   .pt-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
   .pt-table td.pt-num, .pt-table th.pt-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -38,18 +38,36 @@
   .pt-events { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--cds-gap-sm); }
   .pt-events li { display: grid; grid-template-columns: 6.5em 1fr; gap: var(--cds-gap-sm); }
   .pt-events .pt-when { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+  .pt-key { display: inline-flex; align-items: center; gap: 6px; font-size: var(--cds-font-size-caption); }
+  .pt-bars { min-height: 200px; }
   .pt-fail { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 </style>
 
 <div class="pt-wrap">
   <header id="top">
     <h1 class="pt-title">Paper trading tracker</h1>
-    <p class="pt-lede">All paper strategies together are at <b data-draw="lede-total" data-source="scoreboard" data-field="total_pnl" data-where="strategy=All">—</b> so far, and <b data-draw="lede-leader" data-source="scoreboard" data-field="strategy">—</b> is in the lead. No real money or orders: every trade here is simulated after each market close.</p>
+    <p class="pt-lede">The paper balance is <b data-draw="lede-balance" data-source="scoreboard" data-field="balance" data-where="strategy=All">—</b>, a change of <b data-draw="lede-total" data-source="scoreboard" data-field="total_pnl" data-where="strategy=All">—</b> so far, and <b data-draw="lede-leader" data-source="scoreboard" data-field="strategy">—</b> is in the lead. No real money or orders: every trade here is simulated after each market close.</p>
   </header>
 
   <div class="pt-tiles" id="tiles">
+    <div class="pt-card" id="tile-balance" data-embeddable>
+      <p class="pt-label">Paper balance, all strategies</p>
+      <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="balance" data-plain="1" data-source="scoreboard" data-field="balance" data-where="strategy=All">—</p>
+    </div>
+    <div class="pt-card" id="tile-bankroll" data-embeddable>
+      <p class="pt-label">Started with</p>
+      <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="bankroll" data-plain="1" data-source="scoreboard" data-field="bankroll" data-where="strategy=All">—</p>
+    </div>
+    <div class="pt-card" id="tile-invested" data-embeddable>
+      <p class="pt-label">Invested now (at risk in open trades)</p>
+      <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="invested" data-plain="1" data-source="scoreboard" data-field="invested" data-where="strategy=All">—</p>
+    </div>
+    <div class="pt-card" id="tile-cash" data-embeddable>
+      <p class="pt-label">Cash not in use</p>
+      <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="cash" data-plain="1" data-source="scoreboard" data-field="cash" data-where="strategy=All">—</p>
+    </div>
     <div class="pt-card" id="tile-total" data-embeddable>
-      <p class="pt-label">Total paper P&amp;L, all strategies</p>
+      <p class="pt-label">Total paper P&amp;L</p>
       <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="total_pnl" data-source="scoreboard" data-field="total_pnl" data-where="strategy=All">—</p>
     </div>
     <div class="pt-card" id="tile-open" data-embeddable>
@@ -65,6 +83,16 @@
       <p class="pt-big dash-skeleton" data-draw="kpi" data-kpi="closed_trades" data-source="scoreboard" data-field="closed_trades" data-where="strategy=All">—</p>
     </div>
   </div>
+
+  <section class="pt-card" id="balances-card" data-embeddable>
+    <h2>Where the money is</h2>
+    <p class="pt-sub">Each strategy's paper balance, split into what is invested in open trades and what is sitting in cash. Bars are in dollars.</p>
+    <ul class="pt-legend">
+      <li><span class="pt-key"><span class="pt-sw" data-sw="invested"></span>Invested now</span></li>
+      <li><span class="pt-key"><span class="pt-sw" data-sw="cash"></span>Cash</span></li>
+    </ul>
+    <div class="pt-chart pt-bars dash-skeleton" data-draw="balances" data-source="scoreboard"></div>
+  </section>
 
   <div class="pt-two">
     <section class="pt-card" id="equity-card" data-embeddable>
@@ -90,12 +118,15 @@
 
   <section class="pt-card" id="scoreboard-card" data-embeddable>
     <h2>Scoreboard</h2>
-    <p class="pt-sub">Each strategy runs on its own simulated money: spreads about $1,700 to $1,850 at risk each, TLT $3,000, MNQ one micro contract.</p>
+    <p class="pt-sub">Each strategy has its own paper bankroll: $2,000 for each spread variant, $3,000 for TLT and $3,000 for one MNQ contract (margin plus a cushion). Balance is the bankroll plus profit so far. Invested is the most an open trade can lose (spreads) or the value of shares held (TLT); MNQ is flat after every close.</p>
     <div class="pt-tablewrap">
       <table class="pt-table" data-source="scoreboard" data-row-key="strategy">
         <thead><tr>
           <th data-field="name">Strategy</th>
           <th data-field="status">Now</th>
+          <th class="pt-num" data-field="bankroll">Started with</th>
+          <th class="pt-num" data-field="invested">Invested</th>
+          <th class="pt-num" data-field="balance">Balance</th>
           <th class="pt-num" data-field="closed_trades">Closed</th>
           <th class="pt-num" data-field="wins">Wins</th>
           <th class="pt-num" data-field="closed_pnl">Closed P&amp;L</th>
@@ -262,6 +293,12 @@
     const r = s.data.find((d) => d.strategy === 'All');
     el.textContent = r ? PT.usd(+r.total_pnl) : '—';
   });
+  dash.draw('lede-balance', (el) => {
+    const s = dash.data('scoreboard');
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    const r = s.data.find((d) => d.strategy === 'All');
+    el.textContent = r ? '$' + d3.format(',.0f')(+r.balance) : '—';
+  });
   dash.draw('lede-leader', (el) => {
     const s = dash.data('scoreboard');
     if (s.status !== 'ok') { el.textContent = '—'; return; }
@@ -276,9 +313,10 @@
     const r = s.data.find((d) => d.strategy === 'All'); const k = el.dataset.kpi;
     if (!r) { el.textContent = '—'; return; }
     const v = +r[k];
-    el.textContent = k === 'closed_trades' ? d3.format(',')(v) : PT.usd(v);
-    el.classList.toggle('pt-pos', k !== 'closed_trades' && v > 0);
-    el.classList.toggle('pt-neg', k !== 'closed_trades' && v < 0);
+    const plain = el.dataset.plain === '1' || k === 'closed_trades';
+    el.textContent = k === 'closed_trades' ? d3.format(',')(v) : plain ? '$' + d3.format(',.0f')(v) : PT.usd(v);
+    el.classList.toggle('pt-pos', !plain && v > 0);
+    el.classList.toggle('pt-neg', !plain && v < 0);
   });
 
   PT.legend('equity', PT.color);
@@ -313,7 +351,8 @@
     if (s.status !== 'ok') { tb.replaceChildren(); const tr = document.createElement('tr'); tr.append(cell(s.status === 'error' ? "Couldn't load the scoreboard." : 'Loading…')); tb.append(tr); return; }
     tb.replaceChildren(...s.data.map((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = r.strategy; if (r.strategy === 'All') tr.className = 'pt-total';
-      tr.append(cell(r.name), cell(r.status), cell(d3.format(',')(+r.closed_trades), 'pt-num'), cell(d3.format(',')(+r.wins), 'pt-num'),
+      const plain = (v) => cell('$' + d3.format(',.0f')(+v), 'pt-num');
+      tr.append(cell(r.name), cell(r.status), plain(r.bankroll), plain(r.invested), plain(r.balance), cell(d3.format(',')(+r.closed_trades), 'pt-num'), cell(d3.format(',')(+r.wins), 'pt-num'),
         money(r.closed_pnl), money(r.open_pnl), money(r.total_pnl));
       return tr;
     }));
@@ -329,6 +368,45 @@
       return tr;
     }));
     if (!s.data.length) { const tr = document.createElement('tr'); tr.append(cell('No trades yet.')); tb.append(tr); }
+  });
+
+  document.querySelectorAll('[data-sw]').forEach((e) => { e.style.background = e.dataset.sw === 'invested' ? dash.colors[0] : 'var(--cds-chart-muted)'; });
+  dash.draw('balances', (el) => {
+    const s = dash.data('scoreboard');
+    if (PT.fail(el, s)) return;
+    const rows = s.data.filter((r) => r.strategy !== 'All');
+    const short = { A: 'Spreads A', B: 'Spreads B', C: 'Spreads C', D: 'Spreads D', TLT: 'TLT', MNQ: 'MNQ' };
+    el.replaceChildren();
+    const W = el.clientWidth || 600, row = 30, m = { l: 84, r: 70, t: 4, b: 22 }, H = m.t + m.b + rows.length * row;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Bar chart of each strategy\'s paper balance, split into invested and cash');
+    const tip = d3.select(el).append('div').attr('class', 'pt-tip').style('display', 'none');
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(+r.balance, +r.invested)) || 1]).nice().range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.strategy)).range([m.t, H - m.b]).padding(0.3);
+    svg.append('g').attr('class', 'pt-grid').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 90))).tickSize(-(H - m.t - m.b)).tickFormat(''))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 90))).tickFormat((v) => '$' + d3.format('~s')(v)).tickSizeOuter(0));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', (r) => y(r.strategy) + y.bandwidth() / 2)
+      .attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => short[r.strategy] || r.strategy);
+    const g = svg.append('g').selectAll('g').data(rows).join('g');
+    const seg = (r) => { const inv = Math.max(0, Math.min(+r.invested, +r.balance)); return [{ k: 'invested', a: 0, b: inv }, { k: 'cash', a: inv, b: +r.balance }]; };
+    g.selectAll('rect').data((r) => seg(r).map((p) => ({ ...p, r }))).join('rect')
+      .attr('x', (p) => x(p.a) + (p.k === 'cash' && p.a > 0 ? 1 : 0)).attr('y', (p) => y(p.r.strategy))
+      .attr('width', (p) => Math.max(0, x(p.b) - x(p.a) - (p.k === 'cash' && p.a > 0 ? 2 : 0))).attr('height', y.bandwidth()).attr('rx', 3)
+      .style('fill', (p) => (p.k === 'invested' ? dash.colors[0] : 'var(--cds-chart-muted)'));
+    g.append('text').attr('x', (r) => x(+r.balance) + 6).attr('y', (r) => y(r.strategy) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .text((r) => '$' + d3.format(',.0f')(+r.balance));
+    g.append('rect').attr('x', m.l).attr('y', (r) => y(r.strategy)).attr('width', W - m.l - m.r).attr('height', y.bandwidth()).attr('fill', 'transparent')
+      .on('pointermove', (e, r) => {
+        tip.style('display', null).html('');
+        tip.append('div').attr('class', 'pt-tip-date').text(short[r.strategy] || r.strategy);
+        [['Balance', r.balance], ['Invested', r.invested], ['Cash', r.cash], ['Started with', r.bankroll]].forEach(([l, v]) => tip.append('div').text(`${l}  $${d3.format(',.0f')(+v)}`));
+        const [px, py] = d3.pointer(e, el); const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(W - tw, px + 12) + 'px').style('top', Math.max(0, py - 10) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
   });
 
   const btColor = (k) => (k === 'Spreads A' ? PT.color('A') : k === 'Spreads B' ? PT.color('B') : PT.color('MNQ'));

@@ -18,6 +18,8 @@ NAMES = {
     'TLT': 'TLT month-end, $3,000',
     'MNQ': 'Rule 2 noise-band momentum, 1 MNQ',
 }
+# Paper bankroll for each strategy: what it starts with. Balance = bankroll + profit so far.
+BANKROLL = {'A': 2000, 'B': 2000, 'C': 2000, 'D': 2000, 'TLT': 3000, 'MNQ': 3000}
 SPREAD_ENTRY_DAYS = ['2027-01-19', '2027-02-22', '2027-03-22', '2027-04-19', '2027-05-24', '2027-06-21',
                      '2027-07-19', '2027-08-23', '2027-09-20', '2027-10-18', '2027-11-22', '2027-12-20']
 
@@ -78,16 +80,22 @@ def main(out):
             openp = last['open_pnl'] if last else 0
             status = (f"Open: {op['short_k']:.0f}/{op['long_k']:.0f} exp {op['expiry']}" if op else 'Flat')
             n, cp, wins = len(closed), sum(t['pnl'] for t in closed), sum(t['pnl'] > 0 for t in closed)
+            invested = round((op['short_k'] - op['long_k'] - op['credit']) * 100 * op['qty']) if op else 0  # most it can lose
         elif s == 'TLT':
             closed = [t for t in tlt if t['status'] == 'closed']; op = next((t for t in tlt if t['status'] == 'open'), None)
             n, cp, wins, openp = len(closed), sum(t['pnl'] for t in closed), sum(t['pnl'] > 0 for t in closed), 0
             status = f"Holding {op['shares']} sh since {op['bought']}" if op else 'Flat'
+            invested = round(op['shares'] * op['buy_price']) if op else 0
         else:
             n, cp, wins, openp = len(nq), round(sum(t['pnl'] for t in nq)), sum(t['pnl'] > 0 for t in nq), 0
-            status = f"{len(nd)} sessions replayed"
+            status = f"{len(nd)} sessions replayed, flat after each close"
+            invested = 0
+        bal = BANKROLL[s] + round(cp + openp)
         sb.append(dict(strategy=s, name=NAMES[s], closed_trades=n, wins=wins, closed_pnl=round(cp),
-                       open_pnl=round(openp), total_pnl=round(cp + openp), status=status))
-    tot = {k: sum(r[k] for r in sb) for k in ('closed_trades', 'wins', 'closed_pnl', 'open_pnl', 'total_pnl')}
+                       open_pnl=round(openp), total_pnl=round(cp + openp), status=status,
+                       bankroll=BANKROLL[s], balance=bal, invested=invested, cash=bal - invested))
+    tot = {k: sum(r[k] for r in sb) for k in ('closed_trades', 'wins', 'closed_pnl', 'open_pnl', 'total_pnl',
+                                              'bankroll', 'balance', 'invested', 'cash')}
     sb.append(dict(strategy='All', name='All paper strategies', status='', **tot))
     json.dump(sb, open(os.path.join(out, 'scoreboard.json'), 'w'), indent=0)
 
